@@ -1,21 +1,32 @@
 name: Release
 
-# Sürüm etiketi (vX.Y.Z) push edildiğinde çalışır. Etiketin package.json
-# sürümüyle aynı olduğunu doğrular, tüm kontrolleri çalıştırır, siteyi derler
-# ve arşivi SHA-256 özetiyle birlikte GitHub Release olarak yayınlar.
-# Hiçbir bot commit'i oluşturmaz.
+# İki yoldan tetiklenir: `npm version` ile push edilen vX.Y.Z etiketi ya da
+# GitHub arayüzünden yayınlanan bir Release. Etiketin package.json sürümüyle
+# aynı olduğunu doğrular, tüm kontrolleri çalıştırır, siteyi derler ve arşivi
+# SHA-256 özetiyle Release'e ekler (Release yoksa oluşturur). Bot commit'i atmaz.
 on:
   push:
     tags: ['v*.*.*']
+  release:
+    types: [published]
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-${{ github.event.release.tag_name || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ github.event.release.tag_name || github.ref_name }}
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -23,8 +34,8 @@ jobs:
       - name: Etiket ve package.json sürümü eşleşmeli
         run: |
           PKG="v$(node -p "require('./package.json').version")"
-          if [ "$PKG" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Etiket $GITHUB_REF_NAME, package.json ise $PKG"; exit 1
+          if [ "$PKG" != "$TAG" ]; then
+            echo "::error::Etiket $TAG, package.json ise $PKG"; exit 1
           fi
       - run: npm ci
       - run: npm run check
@@ -32,13 +43,16 @@ jobs:
         run: npm run build
         env:
           BASE_PATH: ./
-          VITE_APP_VERSION: ${{ github.ref_name }}
+          VITE_APP_VERSION: ${{ env.TAG }}
       - name: Arşivle ve yayınla
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
         run: |
-          tar -czf "fivebyte-${TAG}.tar.gz" -C dist .
-          sha256sum "fivebyte-${TAG}.tar.gz" > "fivebyte-${TAG}.tar.gz.sha256"
-          gh release create "$TAG" "fivebyte-${TAG}.tar.gz" "fivebyte-${TAG}.tar.gz.sha256" \
-            --title "$TAG" --generate-notes --verify-tag
+          ASSETS=("fivebyte-${TAG}.tar.gz" "fivebyte-${TAG}.tar.gz.sha256")
+          tar -czf "${ASSETS[0]}" -C dist .
+          sha256sum "${ASSETS[0]}" > "${ASSETS[1]}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+          else
+            gh release create "$TAG" "${ASSETS[@]}" --title "$TAG" --generate-notes --verify-tag
+          fi
