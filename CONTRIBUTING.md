@@ -15,8 +15,8 @@ npm run check
 
 ## Commit mesajları
 
-[Conventional Commits](https://www.conventionalcommits.org/tr/) kullanılır; sürüm numarası ve
-CHANGELOG bu mesajlardan otomatik üretilir.
+[Conventional Commits](https://www.conventionalcommits.org/tr/) kullanılır; sürüm numarası bu
+mesajlara göre belirlenir.
 
 | Önek        | Ne zaman                          | Sürüm etkisi |
 | ----------- | --------------------------------- | ------------ |

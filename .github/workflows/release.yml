@@ -1,32 +1,18 @@
 name: Release
 
-# Conventional Commits mesajlarından SemVer sürümünü hesaplar, CHANGELOG'u
-# günceller ve bir "release PR" açar. PR birleştirilince etiket + GitHub
-# Release oluşturulur ve derlenmiş site arşivi sürüme eklenir.
+# Sürüm etiketi (vX.Y.Z) push edildiğinde çalışır. Etiketin package.json
+# sürümüyle aynı olduğunu doğrular, tüm kontrolleri çalıştırır, siteyi derler
+# ve arşivi SHA-256 özetiyle birlikte GitHub Release olarak yayınlar.
+# Hiçbir bot commit'i oluşturmaz.
 on:
   push:
-    branches: [main]
+    tags: ['v*.*.*']
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
-  release-please:
-    runs-on: ubuntu-latest
-    outputs:
-      released: ${{ steps.release.outputs.release_created }}
-      tag: ${{ steps.release.outputs.tag_name }}
-    steps:
-      - id: release
-        uses: googleapis/release-please-action@v4
-        with:
-          config-file: release-please-config.json
-          manifest-file: .release-please-manifest.json
-
-  assets:
-    needs: release-please
-    if: needs.release-please.outputs.released == 'true'
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -34,16 +20,25 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Etiket ve package.json sürümü eşleşmeli
+        run: |
+          PKG="v$(node -p "require('./package.json').version")"
+          if [ "$PKG" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Etiket $GITHUB_REF_NAME, package.json ise $PKG"; exit 1
+          fi
       - run: npm ci
-      - run: npm run build
+      - run: npm run check
+      - name: Yayın derlemesi
+        run: npm run build
         env:
           BASE_PATH: ./
-          VITE_APP_VERSION: ${{ needs.release-please.outputs.tag }}
-      - name: Arşivle ve sürüme ekle
+          VITE_APP_VERSION: ${{ github.ref_name }}
+      - name: Arşivle ve yayınla
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ needs.release-please.outputs.tag }}
+          TAG: ${{ github.ref_name }}
         run: |
           tar -czf "fivebyte-${TAG}.tar.gz" -C dist .
           sha256sum "fivebyte-${TAG}.tar.gz" > "fivebyte-${TAG}.tar.gz.sha256"
-          gh release upload "$TAG" "fivebyte-${TAG}.tar.gz" "fivebyte-${TAG}.tar.gz.sha256" --clobber
+          gh release create "$TAG" "fivebyte-${TAG}.tar.gz" "fivebyte-${TAG}.tar.gz.sha256" \
+            --title "$TAG" --generate-notes --verify-tag

@@ -1,7 +1,12 @@
 # Değişiklik Günlüğü
 
-Bu dosya [release-please](https://github.com/googleapis/release-please) tarafından otomatik
-güncellenir. Sürümleme [SemVer](https://semver.org/lang/tr/) kurallarına uyar.
+Sürümleme [SemVer](https://semver.org/lang/tr/) kurallarına uyar.
+
+## Yayınlanmamış
+
+### Hata düzeltmeleri
+
+- CI: Vitest 5 ve jsdom 31 Node 22.12+ gerektirdiği için desteklenen Node sürümü 22.12+ yapıldı
 
 ## 1.0.0 (2026-12-08)
 
@@ -11,4 +16,4 @@ güncellenir. Sürümleme [SemVer](https://semver.org/lang/tr/) kurallarına uya
 - Aranabilir, filtrelenebilir, URL ile paylaşılabilir ürün kataloğu
 - Acil belirtileri tanıyan kural tabanlı cilt bakım asistanı
 - Açık/koyu tema, tam klavye ve ekran okuyucu desteği
-- Vite tabanlı derleme, Vitest testleri, ESLint/Prettier, GitHub Actions ile CI, Pages yayını ve otomatik sürümleme
+- Vite tabanlı derleme, Vitest testleri, ESLint/Prettier, GitHub Actions ile CI, Pages yayını ve etiket tabanlı sürüm yayını

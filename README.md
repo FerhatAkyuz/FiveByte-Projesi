@@ -24,7 +24,7 @@ keşfetmenizi sağlayan hızlı, erişilebilir ve gizlilik öncelikli bir web uy
 
 ## Hızlı başlangıç
 
-Gereksinim: **Node.js 20.19+**
+Gereksinim: **Node.js 22.12+**
 
 ```bash
 git clone https://github.com/FerhatAkyuz/FiveByte-Projesi.git
@@ -70,7 +70,7 @@ Katmanlar tek yönlü bağımlıdır: `pages → app → domain → data`, hepsi
 - Tüm dinamik içerik `textContent` ile yazılır; ESLint kuralı `innerHTML`/`insertAdjacentHTML` kullanımını engeller.
 - Üretim derlemesinde sıkı **Content-Security-Policy** (`script-src 'self'`, satır içi betik yok).
 - `localStorage` erişimi hata toleranslıdır: gizli sekme veya kota dolması uygulamayı çökertmez, bozuk kayıtlar temizlenir.
-- CodeQL, `npm audit` ve Dependabot ile sürekli tarama. Açık bildirimi için bkz. [SECURITY.md](SECURITY.md).
+- CodeQL ve `npm audit` ile sürekli tarama. Açık bildirimi için bkz. [SECURITY.md](SECURITY.md).
 
 ### Yapılandırma
 
@@ -84,13 +84,20 @@ Derleme anında ortam değişkenleriyle değiştirilebilir:
 
 ## Sürümleme ve yayın
 
-Proje [Semantic Versioning](https://semver.org/lang/tr/) kullanır. Commit mesajları
-[Conventional Commits](https://www.conventionalcommits.org/tr/) biçimindedir
-(`feat:` → minor, `fix:` → patch, `feat!:` / `BREAKING CHANGE:` → major).
+Proje [Semantic Versioning](https://semver.org/lang/tr/) kullanır: geriye uyumsuz değişiklik →
+**major**, yeni özellik → **minor**, hata düzeltmesi → **patch**. Commit mesajları
+[Conventional Commits](https://www.conventionalcommits.org/tr/) biçimindedir.
 
-1. `main`'e her push'ta **release-please** bir sürüm PR'ı açar/günceller ve `CHANGELOG.md`'yi yazar.
-2. PR birleştirildiğinde `vX.Y.Z` etiketi ve GitHub Release oluşur, derlenmiş site arşivi (SHA-256 ile) sürüme eklenir.
-3. `main`'deki her değişiklik otomatik olarak GitHub Pages'e yayınlanır.
+Yeni sürüm tek komutla çıkar:
+
+```bash
+npm version minor   # veya patch / major
+```
+
+Bu komut sırasıyla tüm kontrolleri çalıştırır, `package.json` sürümünü artırıp commit'ler,
+`vX.Y.Z` etiketini oluşturur ve push eder. Etiket gelince **Release** iş akışı siteyi derler ve
+arşivi (SHA-256 özetiyle) GitHub Release olarak yayınlar. `main`'deki her değişiklik ayrıca
+otomatik olarak GitHub Pages'e yayınlanır. Değişiklikler `CHANGELOG.md` dosyasına işlenir.
 
 ## Katkıda bulunma
 
