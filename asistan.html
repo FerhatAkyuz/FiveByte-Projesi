@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <!-- @include partials/head.html -->
+    <title>Cilt Bakım Asistanı — DermaSkin</title>
+    <meta
+      name="description"
+      content="Cilt bakımıyla ilgili sık sorulan sorulara anında yanıt veren asistan."
+    />
+    <script type="module" src="/src/pages/assistant.js"></script>
+  </head>
+  <body data-page="assistant">
+    <!-- @include partials/header.html -->
+    <main id="main" tabindex="-1">
+      <section class="section container narrow">
+        <div class="section__head">
+          <h1>Cilt bakım asistanı</h1>
+          <button id="chat-clear" class="btn btn--ghost btn--sm" type="button">
+            Sohbeti temizle
+          </button>
+        </div>
+        <p id="chat-disclaimer" class="disclaimer"></p>
+        <div class="chat card">
+          <ol id="chat-log" class="chat__log" aria-live="polite" aria-label="Sohbet geçmişi"></ol>
+          <div id="chat-suggestions" class="chat__suggestions" aria-label="Önerilen sorular"></div>
+          <form id="chat-form" class="chat__form">
+            <label for="chat-input" class="visually-hidden">Mesajınız</label>
+            <textarea
+              id="chat-input"
+              rows="2"
+              placeholder="Sorunuzu yazın… (Enter: gönder, Shift+Enter: yeni satır)"
+              required
+            ></textarea>
+            <button class="btn btn--primary" type="submit">Gönder</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <!-- @include partials/footer.html -->
+  </body>
+</html>

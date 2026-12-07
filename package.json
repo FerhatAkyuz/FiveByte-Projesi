@@ -1,0 +1,43 @@
+{
+  "name": "fivebyte",
+  "version": "1.0.0",
+  "description": "FiveByte DermaSkin — cilt tipi testi, ürün kataloğu ve kural tabanlı cilt bakım asistanı sunan hızlı, erişilebilir statik web uygulaması.",
+  "private": true,
+  "type": "module",
+  "author": "Ferhat Akyüz",
+  "license": "MIT",
+  "homepage": "https://ferhatakyuz.github.io/FiveByte-Projesi/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FerhatAkyuz/FiveByte-Projesi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FerhatAkyuz/FiveByte-Projesi/issues"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check": "npm run lint && npm run format:check && npm run test:coverage && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

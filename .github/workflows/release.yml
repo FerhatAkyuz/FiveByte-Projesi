@@ -1,0 +1,49 @@
+name: Release
+
+# Conventional Commits mesajlarından SemVer sürümünü hesaplar, CHANGELOG'u
+# günceller ve bir "release PR" açar. PR birleştirilince etiket + GitHub
+# Release oluşturulur ve derlenmiş site arşivi sürüme eklenir.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    outputs:
+      released: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  assets:
+    needs: release-please
+    if: needs.release-please.outputs.released == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          BASE_PATH: ./
+          VITE_APP_VERSION: ${{ needs.release-please.outputs.tag }}
+      - name: Arşivle ve sürüme ekle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release-please.outputs.tag }}
+        run: |
+          tar -czf "fivebyte-${TAG}.tar.gz" -C dist .
+          sha256sum "fivebyte-${TAG}.tar.gz" > "fivebyte-${TAG}.tar.gz.sha256"
+          gh release upload "$TAG" "fivebyte-${TAG}.tar.gz" "fivebyte-${TAG}.tar.gz.sha256" --clobber

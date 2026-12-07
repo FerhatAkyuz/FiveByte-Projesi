@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <!-- @include partials/head.html -->
+    <title>DermaSkin — Cildinizi tanıyın</title>
+    <meta
+      name="description"
+      content="Cilt tipinizi 1 dakikada öğrenin, size uygun bakım rutinini ve ürünleri keşfedin."
+    />
+    <script type="module" src="/src/pages/home.js"></script>
+  </head>
+  <body data-page="home">
+    <!-- @include partials/header.html -->
+    <main id="main" tabindex="-1">
+      <section class="hero">
+        <div class="container hero__inner">
+          <div>
+            <p class="eyebrow">Kişisel cilt bakımı</p>
+            <h1>Cildinizi tanıyın, rutininizi sadeleştirin.</h1>
+            <p class="lead">
+              5 soruluk test ile cilt tipinizi öğrenin. Size özel sabah ve akşam rutinini ve uygun
+              ürünleri tek ekranda görün.
+            </p>
+            <div class="actions">
+              <a class="btn btn--primary" href="cilt-testi.html">Cilt testine başla</a>
+              <a class="btn btn--ghost" href="asistan.html">Asistana sor</a>
+            </div>
+          </div>
+          <ul class="hero__facts" aria-label="Öne çıkanlar">
+            <li><strong>1 dk</strong><span>Test süresi</span></li>
+            <li><strong>5</strong><span>Cilt tipi profili</span></li>
+            <li><strong>0</strong><span>Kayıt gereksinimi</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section container" aria-labelledby="how-title">
+        <h2 id="how-title">Nasıl çalışır?</h2>
+        <ol class="steps">
+          <li class="card">
+            <h3>Testi çözün</h3>
+            <p>Cildinizin gün içindeki davranışıyla ilgili 5 kısa soru.</p>
+          </li>
+          <li class="card">
+            <h3>Profilinizi görün</h3>
+            <p>Cilt tipiniz, hassasiyetiniz ve odaklanmanız gereken konular.</p>
+          </li>
+          <li class="card">
+            <h3>Rutini uygulayın</h3>
+            <p>Adım adım sabah-akşam rutini ve her adıma uygun ürün.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section container" aria-labelledby="featured-title">
+        <div class="section__head">
+          <h2 id="featured-title">En sevilenler</h2>
+          <a href="urunler.html">Tüm ürünler →</a>
+        </div>
+        <div id="featured-products" class="grid grid--products"></div>
+      </section>
+    </main>
+    <!-- @include partials/footer.html -->
+  </body>
+</html>

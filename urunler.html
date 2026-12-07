@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <!-- @include partials/head.html -->
+    <title>Ürünler — DermaSkin</title>
+    <meta
+      name="description"
+      content="Cilt tipine, soruna, kategoriye ve fiyata göre filtrelenebilir cilt bakım ürünleri."
+    />
+    <script type="module" src="/src/pages/products.js"></script>
+  </head>
+  <body data-page="products">
+    <!-- @include partials/header.html -->
+    <main id="main" tabindex="-1">
+      <section class="section container">
+        <h1>Ürünler</h1>
+        <form id="filters" class="filters card" role="search" aria-label="Ürün filtreleri">
+          <div class="field field--wide">
+            <label for="q">Ara</label>
+            <input
+              id="q"
+              name="query"
+              type="search"
+              placeholder="Ürün adı veya içerik (ör. niasinamid)"
+              autocomplete="off"
+            />
+          </div>
+          <div class="field">
+            <label for="category">Kategori</label>
+            <select id="category" name="category">
+              <option value="">Tümü</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="skinType">Cilt tipi</label>
+            <select id="skinType" name="skinType">
+              <option value="">Tümü</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="concern">Sorun</label>
+            <select id="concern" name="concern">
+              <option value="">Tümü</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="maxPrice">En fazla (₺)</label>
+            <input
+              id="maxPrice"
+              name="maxPrice"
+              type="number"
+              min="0"
+              step="10"
+              inputmode="numeric"
+            />
+          </div>
+          <div class="field">
+            <label for="sort">Sırala</label>
+            <select id="sort" name="sort">
+              <option value="onerilen">Önerilen</option>
+              <option value="puan">Puan</option>
+              <option value="fiyat-artan">Fiyat (artan)</option>
+              <option value="fiyat-azalan">Fiyat (azalan)</option>
+              <option value="isim">İsim</option>
+            </select>
+          </div>
+          <button class="btn btn--ghost" type="reset">Temizle</button>
+        </form>
+        <p id="result-status" class="muted" role="status" aria-live="polite"></p>
+        <div id="product-list" class="grid grid--products"></div>
+      </section>
+    </main>
+    <!-- @include partials/footer.html -->
+  </body>
+</html>
