@@ -1,6 +1,6 @@
 {
   "name": "fivebyte",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "FiveByte DermaSkin — cilt tipi testi, ürün kataloğu ve kural tabanlı cilt bakım asistanı sunan hızlı, erişilebilir statik web uygulaması.",
   "private": true,
   "type": "module",

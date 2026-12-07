@@ -3,6 +3,13 @@
 Bu dosya [release-please](https://github.com/googleapis/release-please) tarafından otomatik
 güncellenir. Sürümleme [SemVer](https://semver.org/lang/tr/) kurallarına uyar.
 
+## [1.1.0](https://github.com/FerhatAkyuz/FiveByte-Projesi/compare/fivebyte-v1.0.0...fivebyte-v1.1.0) (2026-12-07)
+
+
+### Yeni özellikler
+
+* FiveByte DermaSkin v1.0.0 ([f8acd37](https://github.com/FerhatAkyuz/FiveByte-Projesi/commit/f8acd379be921e30e40ba7f5c7d159474b33a6b7))
+
 ## 1.0.0 (2026-12-08)
 
 ### Yeni özellikler
