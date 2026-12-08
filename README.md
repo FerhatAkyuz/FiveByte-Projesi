@@ -59,7 +59,8 @@ npm run dev        # http://localhost:5173
 │   ├── app/             # Ortak arayüz: shell (tema, menü, hata sınırı), ürün kartı
 │   ├── pages/           # Her sayfanın giriş noktası; domain + app'i birbirine bağlar
 │   └── styles/          # Token tabanlı tasarım sistemi (açık/koyu tema)
-└── tests/               # Vitest + jsdom
+├── tests/               # Birim testleri (Vitest + jsdom)
+└── e2e/                 # Uçtan uca testler (Playwright, masaüstü + mobil)
 ```
 
 Katmanlar tek yönlü bağımlıdır: `pages → app → domain → data`, hepsi `lib`'i kullanabilir.
