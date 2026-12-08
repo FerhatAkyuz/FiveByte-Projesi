@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { socialMeta } from '../vite.config.js';
+import { socialMeta, buildSitemap } from '../vite.config.js';
 
 const page = (title, description) =>
   `<html><head><title>${title}</title><meta name="description" content="${description}" /></head></html>`;
@@ -42,5 +42,15 @@ describe('socialMeta (çok satırlı HTML)', () => {
     const out = socialMeta(html, 'a.html');
     expect(out).toContain('og:title" content="Başlık"');
     expect(out).toContain('og:description" content="Uzun açıklama"');
+  });
+});
+
+describe('buildSitemap', () => {
+  it('404 hariç tüm sayfaları listeler, ana sayfa kök adrestir', () => {
+    const xml = buildSitemap(['index.html', 'urunler.html', '404.html'], 'https://x.dev/');
+    expect(xml).toContain('<loc>https://x.dev/</loc>');
+    expect(xml).toContain('<loc>https://x.dev/urunler.html</loc>');
+    expect(xml).not.toContain('404');
+    expect(xml.startsWith('<?xml')).toBe(true);
   });
 });

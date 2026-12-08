@@ -28,6 +28,36 @@ const CSP = [
   "form-action 'self'",
 ].join('; ');
 
+/**
+ * Sayfa listesinden sitemap.xml üretir (404 hariç). Yeni sayfa `pages`
+ * nesnesine eklendiğinde site haritası da kendiliğinden güncellenir.
+ * @param {string[]} files
+ */
+export function buildSitemap(files, siteUrl = SITE_URL) {
+  const urls = files
+    .filter((f) => f !== '404.html')
+    .map((f) => `  <url><loc>${siteUrl}${f === 'index.html' ? '' : f}</loc></url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join('\n')}
+</urlset>
+`;
+}
+
+function sitemap() {
+  return {
+    name: 'fivebyte:sitemap',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: buildSitemap(Object.values(pages)),
+      });
+    },
+  };
+}
+
 /** HTML öznitelik değeri için kaçış. */
 const attr = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -92,7 +122,7 @@ function htmlPartials() {
 export default defineConfig(({ mode }) => ({
   // GitHub Pages proje sitesi alt dizinde yayınlanır.
   base: process.env.BASE_PATH ?? (mode === 'production' ? '/FiveByte-Projesi/' : '/'),
-  plugins: [htmlPartials()],
+  plugins: [htmlPartials(), sitemap()],
   build: {
     target: 'es2022',
     sourcemap: true,
