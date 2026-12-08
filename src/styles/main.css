@@ -15,6 +15,8 @@
   --c-primary-strong: #0b5c56;
   --c-on-primary: #ffffff;
   --c-accent: #e07a5f;
+  /* Metin olarak kullanılan vurgu rengi: beyaz zeminde ≥4.5:1 kontrast (WCAG AA). */
+  --c-accent-text: #b0432a;
   --c-danger: #b42318;
   --c-danger-bg: #fdecea;
   --c-focus: #2563eb;
@@ -56,6 +58,7 @@
     --c-primary-strong: #5eead4;
     --c-on-primary: #04211e;
     --c-danger: #f97066;
+    --c-accent-text: #f4a28c;
     --c-danger-bg: #3a1714;
     --c-focus: #93c5fd;
     color-scheme: dark;
@@ -75,6 +78,7 @@
   --c-danger: #f97066;
   --c-danger-bg: #3a1714;
   --c-focus: #93c5fd;
+  --c-accent-text: #f4a28c;
   color-scheme: dark;
 }
 
@@ -491,7 +495,7 @@ svg {
 }
 
 .product__rating {
-  color: var(--c-accent);
+  color: var(--c-accent-text);
 }
 
 /* Form */
