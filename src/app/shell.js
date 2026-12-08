@@ -1,6 +1,7 @@
 import '../styles/main.css';
 import { storage } from '../lib/storage.js';
 import { createLogger } from '../lib/logger.js';
+import { registerServiceWorker } from './pwa.js';
 
 const log = createLogger('shell');
 const THEME_KEY = 'theme';
@@ -65,6 +66,7 @@ export function bootstrap(mount) {
   initTheme();
   initNav();
   initFooter();
+  registerServiceWorker();
   window.addEventListener('unhandledrejection', (e) => log.error('Yakalanmamış hata', e.reason));
   try {
     mount?.();
