@@ -1,0 +1,28 @@
+{
+  "name": "DermaSkin — Cilt Bakım Rehberi",
+  "short_name": "DermaSkin",
+  "description": "Cilt tipi testi, kişisel bakım rutini, ürün kataloğu ve bakım asistanı.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8faf9",
+  "theme_color": "#0f766e",
+  "categories": ["health", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Cilt testi", "url": "cilt-testi.html" },
+    { "name": "Ürünler", "url": "urunler.html" },
+    { "name": "Asistan", "url": "asistan.html" }
+  ]
+}
