@@ -21,14 +21,18 @@ keşfetmenizi sağlayan hızlı, erişilebilir ve gizlilik öncelikli bir web uy
 
 ## Özellikler
 
-| Özellik             | Açıklama                                                                                                                   |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| **Cilt testi**      | 5 soruda cilt tipi (kuru, yağlı, karma, normal) ve hassasiyet tespiti, kişisel rutin ve rutine uygun ürün önerisi.         |
-| **Ürün kataloğu**   | Aksan duyarsız arama; kategori, cilt tipi, sorun ve fiyat filtresi; 5 sıralama. Filtreler URL'de saklanır, paylaşılabilir. |
-| **Bakım asistanı**  | Kural tabanlı soru–cevap, öneri çipleri, acil belirtilerde hekime yönlendirme, kalıcı sohbet geçmişi.                      |
-| **Koyu tema**       | Sistem tercihine uyar, elle değiştirilebilir ve hatırlanır.                                                                |
-| **Erişilebilirlik** | Semantik HTML, klavye ile tam kullanım, "içeriğe geç" bağlantısı, ekran okuyucu duyuruları, azaltılmış hareket desteği.    |
-| **Gizlilik**        | Hesap, çerez, takip yok. Tüm veriler yalnızca kullanıcının tarayıcısında (`localStorage`) tutulur.                         |
+| Özellik              | Açıklama                                                                                                                                                                   |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Cilt testi**       | 5 soruda cilt tipi (kuru, yağlı, karma, normal) ve hassasiyet tespiti, kişisel rutin ve rutine uygun ürün önerisi.                                                         |
+| **Ürün kataloğu**    | Aksan duyarsız arama; kategori, cilt tipi, sorun ve fiyat filtresi; 5 sıralama. Filtreler URL'de saklanır, paylaşılabilir.                                                 |
+| **Bakım asistanı**   | Kural tabanlı soru–cevap, öneri çipleri, acil belirtilerde hekime yönlendirme, kalıcı sohbet geçmişi.                                                                      |
+| **Koyu tema**        | Sistem tercihine uyar, elle değiştirilebilir ve hatırlanır.                                                                                                                |
+| **Erişilebilirlik**  | WCAG 2.2 AA (her CI çalışmasında axe ile taranır), semantik HTML, klavye ile tam kullanım, "içeriğe geç" bağlantısı, ekran okuyucu duyuruları, azaltılmış hareket desteği. |
+| **Gizlilik**         | Hesap, çerez, takip yok. Tüm veriler yalnızca kullanıcının tarayıcısında (`localStorage`) tutulur.                                                                         |
+| **Favoriler**        | Ürünleri favorilere ekleme, kalıcı favori listesi ve "Sadece favoriler" filtresi.                                                                                          |
+| **Yazdırma**         | Kişisel rutini tek tıkla yazdırma ya da PDF olarak kaydetme; baskıya özel sade görünüm.                                                                                    |
+| **Çevrimdışı (PWA)** | Telefona uygulama olarak eklenebilir; bir kez açıldıktan sonra internet olmadan da çalışır.                                                                                |
+| **Paylaşım ve SEO**  | Open Graph/Twitter paylaşım kartları, canonical bağlantılar ve otomatik `sitemap.xml`.                                                                                     |
 
 > ⚠️ Bu uygulama genel bilgi verir; tıbbi teşhis veya tedavinin yerine geçmez. Ürünler kurgusaldır.
 

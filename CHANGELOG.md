@@ -4,7 +4,21 @@ Sürümleme [SemVer](https://semver.org/lang/tr/) kurallarına uyar.
 
 ## Yayınlanmamış
 
+### Yeni özellikler
+
+- Ürün favorileri: kalıcı favori listesi ve "Sadece favoriler" filtresi (URL ile paylaşılabilir)
+- Cilt testi sonucunda rutini yazdırma / PDF olarak kaydetme
+- PWA: web uygulaması manifesti, uygulama ikonları ve service worker ile çevrimdışı çalışma
+- SEO: Open Graph/Twitter paylaşım kartları, canonical bağlantı, otomatik `sitemap.xml`
+
+### Hata düzeltmeleri
+
+- Cilt testi sonuç ekranında beliren "null" metni kaldırıldı
+- Ürün puanı rengi WCAG AA kontrast oranını sağlayacak şekilde koyulaştırıldı
+
 ### Testler
+
+- axe ile tüm sayfalarda açık ve koyu temada WCAG 2.2 AA taraması
 
 - Playwright ile gerçek tarayıcıda (masaüstü ve mobil) uçtan uca testler; CI'da her push'ta çalışır
 
