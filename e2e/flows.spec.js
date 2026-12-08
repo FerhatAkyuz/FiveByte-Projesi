@@ -16,6 +16,8 @@ test.describe('cilt testi', () => {
     const title = page.getByRole('heading', { name: /Cilt tipiniz: Yağlı/ });
     await expect(title).toBeFocused();
     await expect(page.locator('#result .product')).toHaveCount(5);
+    // Koşullu bölümler (ör. hassasiyet notu) yoksa ekrana "null" yazılmamalı.
+    await expect(page.locator('#result')).not.toContainText('null');
 
     // Yazdırma düğmesi tarayıcının yazdırma penceresini açar; baskıda menü gizlenir.
     await page.evaluate(() => {

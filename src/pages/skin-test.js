@@ -58,7 +58,8 @@ function renderResult(container, result) {
       items.map((t) => el('li', { text: t })),
     );
 
-  container.replaceChildren(
+  // replaceChildren null'ı "null" metnine çevirir; koşullu bölümler önce ayıklanır.
+  const sections = [
     el('h2', {
       id: 'result-title',
       tabindex: '-1',
@@ -95,7 +96,8 @@ function renderResult(container, result) {
         text: 'Testi yeniden çöz',
       }),
     ]),
-  );
+  ];
+  container.replaceChildren(...sections.filter(Boolean));
   container.hidden = false;
   /** @type {HTMLElement} */ ($('#result-title', container)).focus();
 }
