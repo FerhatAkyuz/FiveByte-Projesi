@@ -9,6 +9,16 @@ keşfetmenizi sağlayan hızlı, erişilebilir ve gizlilik öncelikli bir web uy
 
 **Canlı demo:** https://ferhatakyuz.github.io/FiveByte-Projesi/
 
+## Ekran görüntüleri
+
+| Ana sayfa                                                            | Cilt testi sonucu                                                            |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| ![Ana sayfa](docs/screenshots/ana-sayfa.png)                         | ![Cilt testi sonucu ve kişisel rutin](docs/screenshots/cilt-testi-sonuc.png) |
+| **Ürün kataloğu**                                                    | **Asistan (koyu tema)**                                                      |
+| ![Filtreli ürün kataloğu ve favoriler](docs/screenshots/urunler.png) | ![Koyu temada bakım asistanı](docs/screenshots/asistan-koyu-tema.png)        |
+
+<p align="center"><img src="docs/screenshots/mobil.png" alt="Mobil görünüm" width="280" /></p>
+
 ## Özellikler
 
 | Özellik             | Açıklama                                                                                                                   |
