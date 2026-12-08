@@ -1,10 +1,36 @@
 import { el, formatPrice } from '../lib/dom.js';
 import { CATEGORY_LABELS, SKIN_TYPE_LABELS } from '../data/products.js';
 
-/** @param {import('../data/products.js').Product} product */
-export function productCard(product) {
+/** Durum yalnızca renkle değil şekille de ayrışır: boş/dolu kalp (U+FE0E: emoji değil metin). */
+const heart = (on) => (on ? '\u2665\uFE0E' : '\u2661\uFE0E');
+
+/**
+ * @param {import('../data/products.js').Product} product
+ * @param {{ favorites?: ReturnType<typeof import('../domain/favorites.js').createFavorites> }} [options]
+ */
+export function productCard(product, options = {}) {
+  const { favorites } = options;
+  const favButton = favorites
+    ? el('button', {
+        type: 'button',
+        class: 'fav-toggle',
+        'aria-pressed': String(favorites.has(product.id)),
+        'aria-label': `${product.name} favorilere ekle`,
+        onclick: (event) => {
+          const on = favorites.toggle(product.id);
+          const button = /** @type {HTMLElement} */ (event.currentTarget);
+          button.setAttribute('aria-pressed', String(on));
+          button.textContent = heart(on);
+        },
+        text: heart(favorites.has(product.id)),
+      })
+    : null;
+
   return el('article', { class: 'card product', 'aria-labelledby': `${product.id}-title` }, [
-    el('p', { class: 'product__category', text: CATEGORY_LABELS[product.category] }),
+    el('div', { class: 'product__top' }, [
+      el('p', { class: 'product__category', text: CATEGORY_LABELS[product.category] }),
+      favButton,
+    ]),
     el('h3', { class: 'product__title', id: `${product.id}-title`, text: product.name }),
     el('p', { class: 'product__summary', text: product.summary }),
     el('p', { class: 'product__ingredients' }, [

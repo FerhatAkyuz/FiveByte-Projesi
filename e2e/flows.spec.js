@@ -75,3 +75,27 @@ test.describe('asistan', () => {
     await expect(page.locator('.msg--bot').last()).toContainText('salisilik');
   });
 });
+
+test.describe('favoriler', () => {
+  test('favoriye eklenen ürün kalıcıdır ve filtrelenebilir', async ({ page }) => {
+    await page.goto('urunler.html');
+    const fav = page.getByRole('button', { name: 'Mineral Güneş Kremi SPF 50 favorilere ekle' });
+    await fav.click();
+    await expect(fav).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#fav-count')).toHaveText('1');
+
+    await page.getByLabel(/Sadece favoriler/).check();
+    await expect(page.getByRole('status')).toHaveText('1 ürün listeleniyor');
+    await expect(page).toHaveURL(/favorites=on/);
+
+    // Yenilemeden sonra hem favori hem filtre korunur.
+    await page.reload();
+    await expect(page.getByLabel(/Sadece favoriler/)).toBeChecked();
+    await expect(page.getByRole('status')).toHaveText('1 ürün listeleniyor');
+
+    // Favoriden çıkarınca liste anında güncellenir.
+    await page.getByRole('button', { name: 'Mineral Güneş Kremi SPF 50 favorilere ekle' }).click();
+    await expect(page.getByText('Bu kriterlere uygun ürün bulunamadı')).toBeVisible();
+    await expect(page.locator('#fav-count')).toHaveText('0');
+  });
+});
