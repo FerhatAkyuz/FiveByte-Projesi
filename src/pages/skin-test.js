@@ -81,12 +81,20 @@ function renderResult(container, result) {
       class: 'disclaimer',
       text: 'Bu sonuç bir ön değerlendirmedir ve tıbbi teşhis değildir. Kalıcı ya da şiddetli şikâyetlerde bir dermatoloğa danışın.',
     }),
-    el('button', {
-      type: 'button',
-      class: 'btn btn--ghost',
-      'data-restart': true,
-      text: 'Testi yeniden çöz',
-    }),
+    el('div', { class: 'actions' }, [
+      el('button', {
+        type: 'button',
+        class: 'btn btn--primary',
+        onclick: () => window.print(),
+        text: 'Rutinimi yazdır / PDF kaydet',
+      }),
+      el('button', {
+        type: 'button',
+        class: 'btn btn--ghost',
+        'data-restart': true,
+        text: 'Testi yeniden çöz',
+      }),
+    ]),
   );
   container.hidden = false;
   /** @type {HTMLElement} */ ($('#result-title', container)).focus();

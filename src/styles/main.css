@@ -852,9 +852,38 @@ textarea {
 @media print {
   .site-header,
   .site-footer,
+  .skip-link,
   .btn,
+  .fav-toggle,
   .chat__form {
     display: none !important;
+  }
+
+  /* Kâğıtta her zaman açık tema, gölgesiz kartlar ve bölünmeyen bloklar. */
+  :root,
+  :root[data-theme='dark'] {
+    --c-bg: #fff;
+    --c-surface: #fff;
+    --c-surface-2: #f3f4f6;
+    --c-text: #000;
+    --c-muted: #333;
+    --c-border: #bbb;
+    color-scheme: light;
+  }
+
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .section {
+    padding-block: 0;
+  }
+
+  .result h2::after {
+    content: ' — DermaSkin kişisel bakım rutini';
+    font-weight: 400;
+    font-size: 0.7em;
   }
 }
 

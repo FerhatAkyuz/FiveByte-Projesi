@@ -17,6 +17,18 @@ test.describe('cilt testi', () => {
     await expect(title).toBeFocused();
     await expect(page.locator('#result .product')).toHaveCount(5);
 
+    // Yazdırma düğmesi tarayıcının yazdırma penceresini açar; baskıda menü gizlenir.
+    await page.evaluate(() => {
+      window.__printed = 0;
+      window.print = () => (window.__printed += 1);
+    });
+    await page.getByRole('button', { name: /Rutinimi yazdır/ }).click();
+    expect(await page.evaluate(() => window.__printed)).toBe(1);
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('.site-header')).toBeHidden();
+    await expect(page.getByRole('heading', { name: 'Sabah rutini' })).toBeVisible();
+    await page.emulateMedia({ media: 'screen' });
+
     // Sonuç yenilemede korunur, "yeniden çöz" ile sıfırlanır.
     await page.reload();
     await expect(title).toBeVisible();
